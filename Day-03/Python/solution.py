@@ -52,7 +52,7 @@ but this time, ignore any instructions occurring after a
 # - evaluate remainder with same funciton as before
 
 # Change .* to (.*?) to be non-greedy...
-oneline2 = re.sub("don't\(\)(.*?)do\(\)", "", oneline)
+oneline2 = re.sub(r"don't\(\)(.*?)do\(\)", "", oneline)
 
 sum_product = 0
 results = p.findall(oneline2)
@@ -68,7 +68,7 @@ for result in results:
 
 sum_product = 0
 active = True
-for op, x, y in re.findall("(mul\((\d+),(\d+)\)|do\(\)|don't\(\))", oneline2):
+for op, x, y in re.findall(r"(mul\((\d+),(\d+)\)|do\(\)|don't\(\))", oneline):
     if op == "don't()":
         active = False
     elif op == "do()":
