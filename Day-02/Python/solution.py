@@ -1,4 +1,3 @@
-import time
 
 # Example input file
 # Should return distance = 11 and similarity = 31

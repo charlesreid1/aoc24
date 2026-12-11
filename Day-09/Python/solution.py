@@ -1,4 +1,4 @@
-from collections import Counter, deque
+from collections import deque
 
 # Example input file
 with open("example", "r") as f:
