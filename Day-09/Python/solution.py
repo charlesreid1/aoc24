@@ -1,4 +1,4 @@
-from collections import Counter, deque
+from collections import deque
 
 # Example input file
 with open("example", "r") as f:
@@ -140,7 +140,7 @@ def test1():
 
 
 def part1():
-    print(checksum(defrag(compact_to_block(line))))
+    print(f"Part 1: checksum: {checksum(defrag(compact_to_block(line)))}")
 
 
 """
@@ -265,7 +265,8 @@ def test2():
 
 
 def part2():
-    print(checksum(defrag_smarter(compact_to_block(line))))
+    print(f"Part 2: checksum: {checksum(defrag_smarter(compact_to_block(line)))}")
 
 
+part1()
 part2()

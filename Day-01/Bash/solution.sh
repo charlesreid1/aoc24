@@ -7,6 +7,12 @@ FILE="example"
 # # Real input file (provided on advent of code website)
 # FILE="input"
 
+# Fail fast if a command this script uses is missing, or the input file is unreadable
+for cmd in bc cut grep seq sort tr uniq xargs; do
+	command -v "${cmd}" > /dev/null || { echo "solution.sh: ${cmd} is not installed or not on PATH" >&2; exit 1; }
+done
+[ -r "${FILE}" ] || { echo "solution.sh: cannot read input file ${FILE} in $(pwd)" >&2; exit 1; }
+
 # tr -s ' ' will squeeze repeated spaces, so that we can use cut
 # LEFT and RIGHT are now space-delimited lists of numbers
 LEFT=$( cat ${FILE} | tr -s ' ' | cut -d' ' -f1 | xargs)
@@ -16,8 +22,8 @@ RIGHT=$(cat ${FILE} | tr -s ' ' | cut -d' ' -f2 | xargs)
 # Part 1: Compute distance between two lists
 
 # Space-delimited string lists
-SORTED_LEFTS=$( cat ${FILE} | tr -s ' ' | cut -d' ' -f1 | sort | xargs)
-SORTED_RIGHTS=$(cat ${FILE} | tr -s ' ' | cut -d' ' -f2 | sort | xargs)
+SORTED_LEFTS=$( cat ${FILE} | tr -s ' ' | cut -d' ' -f1 | sort -n | xargs)
+SORTED_RIGHTS=$(cat ${FILE} | tr -s ' ' | cut -d' ' -f2 | sort -n | xargs)
 
 # Bash arrays
 SORTED_LEFT=(${SORTED_LEFTS})
@@ -62,13 +68,14 @@ do
 
 	e=${SET[$i-1]}
 
-	# Use xargs to split string-delmited list to one element per line,
-	# then use grep to get the nubmer of lines that match this elem
-	left_count=$(echo ${SORTED_LEFTS} | xargs -n1 | grep -c "${e}")
-	right_count=$(echo ${SORTED_RIGHTS} | xargs -n1 | grep -c "${e}")
+	# Use xargs to split string-delimited list to one element per line,
+	# then use grep to get the number of lines that match this elem exactly
+	left_count=$(echo ${SORTED_LEFTS} | xargs -n1 | grep -c -x "${e}")
+	right_count=$(echo ${SORTED_RIGHTS} | xargs -n1 | grep -c -x "${e}")
 
 	# Similarity is product of element, left list count, right list count
-	s=$(echo ${e} "*" ${left_count} "*" ${right_count} | bc)
+	# (a grep that wraps ripgrep prints nothing for zero matches, so default to 0)
+	s=$(echo ${e} "*" ${left_count:-0} "*" ${right_count:-0} | bc)
 
 	# Accumulate
 	similarity=$(echo ${similarity} "+" ${s} | bc)
