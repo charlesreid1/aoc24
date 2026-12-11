@@ -170,4 +170,4 @@ for i in range(rowmin, rowmax):
                 if g3 or g4:
                     xcount += 1
 
-print(f"Part 2: number of X-MAS cocurrences: {xcount}")
+print(f"Part 2: number of X-MAS occurrences: {xcount}")
