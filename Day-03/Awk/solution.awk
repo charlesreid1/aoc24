@@ -1,4 +1,4 @@
-#!/usr/local/bin/gawk -f
+#!/usr/bin/awk -f
 
 function solve(part1) {
     total = 0
@@ -11,13 +11,16 @@ function solve(part1) {
     while ((getline line) > 0) {
 
         # Check for control operations
-		while (match(line, /mul\(([0-9]+),([0-9]+)\)|do\(\)|don't\(\)/, ops)) {
-		    if (ops[0] == "don't()") {
+		while (match(line, /mul\([0-9]+,[0-9]+\)|do\(\)|don't\(\)/)) {
+		    op = substr(line, RSTART, RLENGTH)
+		    if (op == "don't()") {
 		        active = 0
-            } else if (ops[0] == "do()") {
+            } else if (op == "do()") {
 		        active = 1
             } else if (active || part1) {
-                total += ops[1] * ops[2]
+                # Strip "mul(" and ")" to get the two numbers
+                split(substr(op, 5, RLENGTH - 5), nums, ",")
+                total += nums[1] * nums[2]
             }
             line = substr(line, RSTART + RLENGTH)
 		}
