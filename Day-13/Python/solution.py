@@ -136,10 +136,12 @@ machines = convert_input_part2(parse_input(lines))
 solution = 0
 for m, (ax, ay, bx, by, px, py) in enumerate(machines):
 
-    a = (px*by - py*bx)/(ax*by - ay*bx)
-    b = (ax*py - ay*px)/(ax*by - ay*bx)
-    if a > 0 and b > 0 and a==int(a) and b==int(b):
-        solution += int(3*a + b)
+    # Cramer's rule in exact integer arithmetic; zero presses of a button is allowed
+    det = ax*by - ay*bx
+    a, a_rem = divmod(px*by - py*bx, det)
+    b, b_rem = divmod(ax*py - ay*px, det)
+    if a_rem == 0 and b_rem == 0 and a >= 0 and b >= 0:
+        solution += a*A_COST + b*B_COST
 
 print(f"Part 2: total min cost = {solution}")
 
