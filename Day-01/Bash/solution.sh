@@ -68,7 +68,8 @@ do
 	right_count=$(echo ${SORTED_RIGHTS} | xargs -n1 | grep -c "${e}")
 
 	# Similarity is product of element, left list count, right list count
-	s=$(echo ${e} "*" ${left_count} "*" ${right_count} | bc)
+	# (a grep that wraps ripgrep prints nothing for zero matches, so default to 0)
+	s=$(echo ${e} "*" ${left_count:-0} "*" ${right_count:-0} | bc)
 
 	# Accumulate
 	similarity=$(echo ${similarity} "+" ${s} | bc)
